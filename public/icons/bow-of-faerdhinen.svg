@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2fffc"/><stop offset=".5" stop-color="#8fe6e2"/><stop offset="1" stop-color="#3d9fb5"/></linearGradient></defs>
+<g transform="translate(5 -5) rotate(38 60 60)" stroke-linejoin="round">
+<path d="M82 7V113" stroke="#e9fffb" stroke-width="1.8"/>
+<g id="limb">
+<path d="M47 32L33 18L38 40ZM37 46L21 38L33 56Z" fill="#c8fbf4" stroke="#1d6078" stroke-width="2"/>
+<path d="M83 4C75 19 43 24 35 47L31 61H49L51 51C55 34 78 26 83 4Z" fill="url(#ice)" stroke="#1d6078" stroke-width="2.5"/>
+<path d="M83 4C75 19 43 24 35 47L31 61H38L43 48C49 31 74 22 83 4Z" fill="#fff" opacity=".7"/>
+<path d="M62 24L64 33M46 36L54 43" stroke="#2f8ba2" stroke-width="1.8"/>
+</g>
+<use href="#limb" transform="matrix(1 0 0 -1 0 120)"/>
+<path d="M30 50L52 49L50 60L52 71L30 70L27 60Z" fill="#d9a94e" stroke="#6a3d2a" stroke-width="2.5"/>
+<path d="M39 53L45 60L39 67L33 60Z" fill="#e2587f" stroke="#6a3d2a" stroke-width="1.5"/>
+</g></svg>

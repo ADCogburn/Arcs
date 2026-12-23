@@ -1,0 +1,412 @@
+:root {
+  color-scheme: dark;
+  --background: #121413;
+  --bar: #0b0c0c;
+  --tile: #1d201f;
+  --tile-lit: #1d3327;
+  --border: #343937;
+  --text: #eff2f0;
+  --text-quiet: #a2aaa6;
+  --link: #3f7d5b;
+  --accent: #6fdc9b;
+  --on-accent: #0b2417;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--text);
+  font: 450 15px/1.35 'Hanken Grotesk Variable', system-ui, sans-serif;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Top bar */
+
+.top-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 60px; /* HEADER_HEIGHT in geometry.ts */
+  padding: 0 16px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar svg {
+  flex: none;
+}
+
+.brand {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  transform: rotate(18deg);
+}
+
+h1 {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-quiet);
+  font-size: 15px;
+  font-weight: 450;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.button {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--tile);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button:hover,
+.zoom-bar button:hover {
+  background: #2a2f2d;
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary:hover {
+  background: #93eab5;
+}
+
+/* Canvas */
+
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.canvas .react-flow {
+  background: none;
+}
+
+.graph-paper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px),
+    linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+}
+
+.link-line {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.15s;
+}
+
+.link-line.lit {
+  stroke: var(--accent);
+}
+
+.link-arrow {
+  fill: var(--link);
+  transition: fill 0.15s;
+}
+
+.link-arrow.lit {
+  fill: var(--accent);
+}
+
+.tile {
+  display: block;
+  width: 60px;
+  height: 60px;
+  padding: 5px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  background: var(--tile);
+  box-shadow: 0 4px 14px #0006;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tile.lit {
+  border-color: var(--accent);
+  background: var(--tile-lit);
+}
+
+.tile.held {
+  box-shadow: 0 12px 26px #0009;
+  cursor: grabbing;
+}
+
+/* React Flow asks free users to keep its credit on show */
+.canvas .react-flow__attribution {
+  background: none;
+}
+
+.canvas .react-flow__attribution a {
+  color: var(--text-quiet);
+}
+
+/* Links are drawn by ItemLink, so these are never seen or touched */
+.connection-point {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* New tiles pop in, then their link draws itself */
+
+.tile.fresh {
+  animation: pop 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.link-line.fresh {
+  animation: grow 0.3s ease-out;
+}
+
+.link-arrow.fresh {
+  animation: appear 0.3s;
+}
+
+@keyframes pop {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 0;
+  }
+}
+
+@keyframes appear {
+  from,
+  60% {
+    opacity: 0;
+  }
+}
+
+/* Controls over the canvas */
+
+.plus {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--on-accent);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.12s,
+    visibility 0.12s;
+}
+
+.plus.shown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.plus:hover {
+  background: #a5f2c4;
+}
+
+/* A bigger target than the button looks */
+.plus::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.plus svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 7px 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #050606;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+
+.tip.shown {
+  opacity: 1;
+}
+
+.tip b {
+  display: block;
+  font-weight: 600;
+}
+
+.tip span {
+  color: var(--text-quiet);
+  font-size: 13px;
+}
+
+.add-item {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+}
+
+.zoom-bar {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bar);
+}
+
+.zoom-bar button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.zoom-bar button + button {
+  border-left: 1px solid var(--border);
+}
+
+.zoom-bar button:focus-visible {
+  outline-offset: -3px;
+}
+
+.zoom-bar .percent {
+  width: 58px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.zoom-bar svg,
+.add-item svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quarter-turn {
+  transform: rotate(90deg);
+}
+
+.notice {
+  position: absolute;
+  left: 50%;
+  bottom: 76px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--on-accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.15s;
+}
+
+.notice.shown {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .brand,
+  .divider {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
