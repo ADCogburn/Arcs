@@ -21,3 +21,18 @@ The copy/paste feature for the app should make this easy to share with others wh
 ## Possible Future
 
 This primarily is a web app mostly because one of the core suggested solutions is the rich UX that providers users with a pleasant building and visualizing experience. However, this could likely extend to either mobile apps or a Runelite plugin. This would allow users to visualize their arcs in a Runelite sidebar or on their phone. This should have a similar beautiful experience - though it could be much trickier to give the same rich experience as in the web app.
+
+## Domain Glossary
+
+- Arc: Series of nodes/edges that are standalone.
+- Node: Granular point-of-accomplishment.
+- Edge: Types of connections between nodes (e.g. "requirement", "side-grade", etc.)
+- Era: Collections of nodes that are grouped together into larger stages (subset of an arc).
+
+## Architectural Brainstorming
+
+### Local First
+
+The app will have pre-seeded defaults that anyone can see when visiting the site. They can make changes (new arcs, new nodes, complete nodes, etc.) and this will be persisted via localStorage.
+
+Users can log into (subscriber?) accounts and have the change persisted. This additionally would then allow changes in other places (mobile app? RL plug-in?) and have it all synced. Even if changes couldn't be made elsewhere, it would allow 'importing' those changes into those other places without manual redoing steps.
